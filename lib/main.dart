@@ -314,7 +314,8 @@ class HomeScreen extends StatelessWidget {
               Tab(
                 icon: CircleAvatar(
                   radius: 14,
-                  backgroundImage: AssetImage('assets/avatar.jpg'),
+                  backgroundColor: gray,
+                  child: Icon(Icons.person, size: 16, color: Colors.white),
                 ),
               ),
             ],
@@ -346,13 +347,13 @@ class _HomeTabState extends State<HomeTab> {
   bool liked = false;
   bool saved = false;
 
-  Widget storyCard(String image) {
+  Widget storyCard(Color color) {
     return Container(
       width: 120,
       margin: const EdgeInsets.only(right: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
+        color: color,
       ),
       alignment: Alignment.topLeft,
       padding: const EdgeInsets.all(8),
@@ -361,7 +362,8 @@ class _HomeTabState extends State<HomeTab> {
         backgroundColor: blue,
         child: CircleAvatar(
           radius: 15,
-          backgroundImage: AssetImage('assets/avatar.jpg'),
+          backgroundColor: gray,
+          child: Icon(Icons.person, size: 16, color: Colors.white),
         ),
       ),
     );
@@ -378,7 +380,8 @@ class _HomeTabState extends State<HomeTab> {
             children: [
               CircleAvatar(
                 radius: 22,
-                backgroundImage: AssetImage('assets/avatar.jpg'),
+                backgroundColor: gray,
+                child: Icon(Icons.person, color: Colors.white),
               ),
               SizedBox(width: 12),
               Expanded(
@@ -404,10 +407,7 @@ class _HomeTabState extends State<HomeTab> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: Colors.black12),
-                  image: const DecorationImage(
-                    image: AssetImage('assets/avatar.jpg'),
-                    fit: BoxFit.cover,
-                  ),
+                  color: Colors.blueGrey.shade100,
                 ),
                 alignment: Alignment.bottomCenter,
                 child: Container(
@@ -424,9 +424,9 @@ class _HomeTabState extends State<HomeTab> {
                   ),
                 ),
               ),
-              storyCard('assets/story1.jpg'),
-              storyCard('assets/story2.jpg'),
-              storyCard('assets/story3.jpg'),
+              storyCard(Colors.teal.shade300),
+              storyCard(Colors.orange.shade300),
+              storyCard(Colors.purple.shade300),
             ],
           ),
         ),
@@ -437,7 +437,8 @@ class _HomeTabState extends State<HomeTab> {
             children: [
               CircleAvatar(
                 radius: 22,
-                backgroundImage: AssetImage('assets/route_logo.jpg'),
+                backgroundColor: blue,
+                child: Text('R', style: TextStyle(color: Colors.white)),
               ),
               SizedBox(width: 10),
               Column(
@@ -461,7 +462,11 @@ class _HomeTabState extends State<HomeTab> {
           ),
         ),
         const SizedBox(height: 8),
-        Image.asset('assets/post.jpg', fit: BoxFit.fitWidth),
+        Container(
+          height: 250,
+          color: Colors.lightBlue.shade100,
+          child: const Icon(Icons.image, size: 80, color: Colors.white),
+        ),
         Row(
           children: [
             IconButton(
